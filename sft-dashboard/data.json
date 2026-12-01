@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 07:59 UTC",
+ "updated": "2026-12-01 09:10 UTC",
  "benchmark": "DeepSWE v1.1 (113 tasks), OpenCode agent, 3h sandbox, 5 passes (seeds 0-4)",
  "recipes": {
   "initial": {
@@ -41,6 +41,14 @@
    "training": "N1 base-initial + X1 10ep; N2 base-initial + H2 10ep; N3 opd-v1 + X1 15ep; N4 base-initial + X1 5ep. All LR 1e-5 -> 1e-6.",
    "targets": "Combine base-initial's strength on uncovered tasks (35.5%) with the mixed-SFT gains on covered tasks, and test epoch scaling. Phase 2: expand coverage to the 53 uncovered DeepSWE tasks with new GLM data on DFW.",
    "finding": "Launched 2026-11-30, queued (training ~5-15 h per run once scheduled)."
+  },
+  "epoch-ablation": {
+   "title": "Epoch ablation (opd-v1 init, X1, LR 1e-5)",
+   "status": "running",
+   "data": "X1 = GLM tier12 corpus + our 508 summary samples (934 rows/epoch), same as X1-lr1e5-5ep/10ep.",
+   "training": "One long stable-LR run (O-X1-lr1e5-15ep: WSD, constant 1e-5, 8-step cosine tail at epoch 15) keeps full-state checkpoints at epochs 2,3,4,6,8,12. From each, a short decay branch resumes the same optimizer state and data stream and runs the same 8-step (256-sample) cosine tail to 1e-6, reproducing the \"e-epoch\" recipe (e=2,3,4,6,8,12,15) for ~8 extra iterations each. Extra branch: 10 epochs with a 20% (58-step) cooldown from epoch 8.",
+   "targets": "Find the best number of epochs (5 vs 10 gave 24.6% vs 30.1% avg@5) and whether a longer LR cooldown helps.",
+   "finding": "In progress. References: X1-lr1e5-5ep 24.60%, X1-lr1e5-10ep 30.09% avg@5."
   }
  },
  "models": [
@@ -556,7 +564,7 @@
   },
   {
    "name": "mix-O-X1-lr1e5-15ep",
-   "recipe": "next-round",
+   "recipe": "epoch-ablation",
    "init": "opd-v1-step0025",
    "data": "GLM + ours summ",
    "lr": "1e-5\u21921e-6",
