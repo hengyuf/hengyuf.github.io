@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27 10:08 UTC",
+ "updated": "2026-12-01 07:49 UTC",
  "benchmark": "DeepSWE v1.1 (113 tasks), OpenCode agent, 3h sandbox, 5 passes (seeds 0-4)",
  "recipes": {
   "initial": {
@@ -28,11 +28,11 @@
   },
   "mix-sft": {
    "title": "Mixed SFT: GLM corpus + summary-writing",
-   "status": "running",
+   "status": "done",
    "data": "X1 = GLM tier12 corpus (733 rows) + our 508 summary samples (201 rows; ~1% of loss tokens). H2 = X1 + 2k HSG compaction samples (+170 rows).",
    "training": "From the original opd-v1 init (step0025), same Megatron setup as GLM SFT. WSD peak LR 1e-5 or 2e-5 -> 1e-6. 5 or 10 epochs (8 runs).",
    "targets": "Learn summary-writing without the forgetting seen in the quick FT, by training it jointly with the full agent corpus.",
-   "finding": "In progress."
+   "finding": "Best SFT so far. X1-lr1e5-10ep reaches 30.1% avg@5 (= base-initial; previous best SFT 25.7%). H2-lr1e5-5ep has the best pass@5 of any model (67.3%). Bad summaries fell 18.6% -> 0-3% and no-commit self-stops 18 -> 2-4. LR 2e-5 is harmful (reasoning loops and timeouts; H2-lr2e5-10ep 10/113 on pass 1). HSG data zeroes bad summaries; it helps avg@5 at 5 epochs but not at 10. Main remaining failure: 3h timeouts."
   }
  },
  "models": [
@@ -330,7 +330,7 @@
     30,
     31
    ],
-   "avg5": 0.3057553956834532,
+   "avg5": 0.3008849557522124,
    "pass5": 0.6371681415929203,
    "m1": {
     "resolved": 34,
@@ -499,11 +499,23 @@
    "data": "GLM + ours summ + 2k HSG",
    "lr": "2e-5\u21921e-6",
    "epochs": 10,
-   "per_pass": null,
+   "per_pass": [
+    10
+   ],
    "avg5": null,
    "pass5": null,
-   "m1": null,
-   "status": "eval pass 1",
+   "m1": {
+    "resolved": 10,
+    "n_summ": 319,
+    "bad_summary": 0.003,
+    "vis200": 1,
+    "no_commit": 0,
+    "length_calls": 78,
+    "empty": 62,
+    "timeout": 58,
+    "selfstop": 4
+   },
+   "status": "failed_gate",
    "note": ""
   }
  ]
