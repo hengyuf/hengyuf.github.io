@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 09:10 UTC",
+ "updated": "2026-12-01 13:09 UTC",
  "benchmark": "DeepSWE v1.1 (113 tasks), OpenCode agent, 3h sandbox, 5 passes (seeds 0-4)",
  "recipes": {
   "initial": {
@@ -49,6 +49,14 @@
    "training": "One long stable-LR run (O-X1-lr1e5-15ep: WSD, constant 1e-5, 8-step cosine tail at epoch 15) keeps full-state checkpoints at epochs 2,3,4,6,8,12. From each, a short decay branch resumes the same optimizer state and data stream and runs the same 8-step (256-sample) cosine tail to 1e-6, reproducing the \"e-epoch\" recipe (e=2,3,4,6,8,12,15) for ~8 extra iterations each. Extra branch: 10 epochs with a 20% (58-step) cooldown from epoch 8.",
    "targets": "Find the best number of epochs (5 vs 10 gave 24.6% vs 30.1% avg@5) and whether a longer LR cooldown helps.",
    "finding": "In progress. References: X1-lr1e5-5ep 24.60%, X1-lr1e5-10ep 30.09% avg@5."
+  },
+  "x1a-2a": {
+   "title": "X1A: X1 + new GLM-teacher trajectories (opd-v1 init, LR 1e-5, 10 ep)",
+   "status": "queued",
+   "data": "X1 (GLM tier12 corpus + 508 summary-writing samples, 934 packed rows) plus 2a: 361 new GLM-5.3 samples from 321 passing rollouts on 163 synthetic tasks, none of which are in the tier12 corpus (64.0M tokens, 34.5M trained; 123 packed rows of 512k). The 2a passes include 36 happy-dom passes recovered by re-grading with the current verifier. Same empty-CoT mask transform as X1. Blend weights = row shares (1,057 rows/epoch, 2a = 11.6%).",
+   "training": "Same recipe as the best run so far (X1-lr1e5-10ep): opd-v1 initial checkpoint, WSD schedule, 64-sample warmup, constant 1e-5, 8-step cosine tail to 1e-6, GBS 32, 10 epochs (331 steps). Runs after the epoch-ablation decay branches, under the 4-concurrent-job cap.",
+   "targets": "More GLM-teacher trajectories on task types the 53 DeepSWE tasks not covered by our SFT data need, and on failure modes of the covered tasks, to raise avg@5 beyond 30.1%.",
+   "finding": "Queued. Reference: X1-lr1e5-10ep 30.09% avg@5."
   }
  },
  "models": [
@@ -583,6 +591,20 @@
    "data": "GLM + ours summ",
    "lr": "1e-5\u21921e-6",
    "epochs": 5,
+   "per_pass": null,
+   "avg5": null,
+   "pass5": null,
+   "m1": null,
+   "status": "training",
+   "note": ""
+  },
+  {
+   "name": "mix-O-X1-lr1e5-e2-cd",
+   "recipe": "epoch-ablation",
+   "init": "opd-v1-step0025",
+   "data": "GLM + ours summ",
+   "lr": "1e-5 const \u2192 1e-6 (8-step cosine tail)",
+   "epochs": 2,
    "per_pass": null,
    "avg5": null,
    "pass5": null,
