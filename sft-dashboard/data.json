@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 21:30 UTC",
+ "updated": "2026-12-06 23:16 UTC",
  "benchmark": "DeepSWE v1.1 (113 tasks), OpenCode agent, 3h sandbox, 5 passes (seeds 0-4)",
  "recipes": {
   "initial": {
@@ -745,11 +745,23 @@
    "data": "GLM + ours summ",
    "lr": "1e-5 const \u2192 1e-6 (8-step cosine tail)",
    "epochs": 6,
-   "per_pass": null,
+   "per_pass": [
+    34
+   ],
    "avg5": null,
    "pass5": null,
-   "m1": null,
-   "status": "eval pass 1",
+   "m1": {
+    "resolved": 34,
+    "n_summ": 225,
+    "bad_summary": 0.062,
+    "vis200": 14,
+    "no_commit": 7,
+    "length_calls": 24,
+    "empty": 27,
+    "timeout": 21,
+    "selfstop": 6
+   },
+   "status": "eval passes 2-5",
    "note": ""
   },
   {
