@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 13:09 UTC",
+ "updated": "2026-12-06 06:47 UTC",
  "benchmark": "DeepSWE v1.1 (113 tasks), OpenCode agent, 3h sandbox, 5 passes (seeds 0-4)",
  "recipes": {
   "initial": {
@@ -549,11 +549,23 @@
    "data": "GLM + ours summ",
    "lr": "1e-5\u21921e-6",
    "epochs": 10,
-   "per_pass": null,
+   "per_pass": [
+    23
+   ],
    "avg5": null,
    "pass5": null,
-   "m1": null,
-   "status": "training",
+   "m1": {
+    "resolved": 23,
+    "n_summ": 161,
+    "bad_summary": 0.012,
+    "vis200": 2,
+    "no_commit": 0,
+    "length_calls": 9,
+    "empty": 12,
+    "timeout": 9,
+    "selfstop": 3
+   },
+   "status": "failed_gate",
    "note": ""
   },
   {
@@ -563,11 +575,27 @@
    "data": "GLM + ours summ + 2k HSG",
    "lr": "1e-5\u21921e-6",
    "epochs": 10,
-   "per_pass": null,
-   "avg5": null,
-   "pass5": null,
-   "m1": null,
-   "status": "training",
+   "per_pass": [
+    34,
+    29,
+    36,
+    29,
+    29
+   ],
+   "avg5": 0.2778761061946903,
+   "pass5": 0.6106194690265486,
+   "m1": {
+    "resolved": 34,
+    "n_summ": 219,
+    "bad_summary": 0.0,
+    "vis200": 0,
+    "no_commit": 0,
+    "length_calls": 4,
+    "empty": 20,
+    "timeout": 17,
+    "selfstop": 3
+   },
+   "status": "done",
    "note": ""
   },
   {
@@ -591,11 +619,27 @@
    "data": "GLM + ours summ",
    "lr": "1e-5\u21921e-6",
    "epochs": 5,
-   "per_pass": null,
-   "avg5": null,
-   "pass5": null,
-   "m1": null,
-   "status": "training",
+   "per_pass": [
+    29,
+    27,
+    29,
+    32,
+    34
+   ],
+   "avg5": 0.2672566371681416,
+   "pass5": 0.6283185840707964,
+   "m1": {
+    "resolved": 29,
+    "n_summ": 195,
+    "bad_summary": 0.036,
+    "vis200": 7,
+    "no_commit": 1,
+    "length_calls": 14,
+    "empty": 17,
+    "timeout": 12,
+    "selfstop": 5
+   },
+   "status": "done",
    "note": ""
   },
   {
@@ -605,6 +649,130 @@
    "data": "GLM + ours summ",
    "lr": "1e-5 const \u2192 1e-6 (8-step cosine tail)",
    "epochs": 2,
+   "per_pass": [
+    22
+   ],
+   "avg5": null,
+   "pass5": null,
+   "m1": {
+    "resolved": 22,
+    "n_summ": 225,
+    "bad_summary": 0.107,
+    "vis200": 24,
+    "no_commit": 12,
+    "length_calls": 39,
+    "empty": 38,
+    "timeout": 34,
+    "selfstop": 4
+   },
+   "status": "failed_gate",
+   "note": ""
+  },
+  {
+   "name": "mix-O-X1A-lr1e5-10ep",
+   "recipe": "next-round",
+   "init": "opd-v1-step0025",
+   "data": "GLM + ours summ + new GLM 2a",
+   "lr": "1e-5\u21921e-6",
+   "epochs": 10,
+   "per_pass": null,
+   "avg5": null,
+   "pass5": null,
+   "m1": null,
+   "status": "training",
+   "note": ""
+  },
+  {
+   "name": "mix-O-X1-lr1e5-e3-cd",
+   "recipe": "epoch-ablation",
+   "init": "opd-v1-step0025",
+   "data": "GLM + ours summ",
+   "lr": "1e-5 const \u2192 1e-6 (8-step cosine tail)",
+   "epochs": 3,
+   "per_pass": [
+    24
+   ],
+   "avg5": null,
+   "pass5": null,
+   "m1": {
+    "resolved": 24,
+    "n_summ": 212,
+    "bad_summary": 0.108,
+    "vis200": 23,
+    "no_commit": 8,
+    "length_calls": 24,
+    "empty": 34,
+    "timeout": 24,
+    "selfstop": 10
+   },
+   "status": "failed_gate",
+   "note": ""
+  },
+  {
+   "name": "mix-O-X1-lr1e5-e4-cd",
+   "recipe": "epoch-ablation",
+   "init": "opd-v1-step0025",
+   "data": "GLM + ours summ",
+   "lr": "1e-5 const \u2192 1e-6 (8-step cosine tail)",
+   "epochs": 4,
+   "per_pass": [
+    29,
+    24,
+    28,
+    29,
+    30
+   ],
+   "avg5": 0.24778761061946902,
+   "pass5": 0.6017699115044248,
+   "m1": {
+    "resolved": 29,
+    "n_summ": 210,
+    "bad_summary": 0.081,
+    "vis200": 17,
+    "no_commit": 9,
+    "length_calls": 30,
+    "empty": 26,
+    "timeout": 19,
+    "selfstop": 7
+   },
+   "status": "done",
+   "note": ""
+  },
+  {
+   "name": "mix-O-X1-lr1e5-e6-cd",
+   "recipe": "epoch-ablation",
+   "init": "opd-v1-step0025",
+   "data": "GLM + ours summ",
+   "lr": "1e-5 const \u2192 1e-6 (8-step cosine tail)",
+   "epochs": 6,
+   "per_pass": null,
+   "avg5": null,
+   "pass5": null,
+   "m1": null,
+   "status": "training",
+   "note": ""
+  },
+  {
+   "name": "mix-O-X1-lr1e5-e8-cd",
+   "recipe": "epoch-ablation",
+   "init": "opd-v1-step0025",
+   "data": "GLM + ours summ",
+   "lr": "1e-5 const \u2192 1e-6 (8-step cosine tail)",
+   "epochs": 8,
+   "per_pass": null,
+   "avg5": null,
+   "pass5": null,
+   "m1": null,
+   "status": "training",
+   "note": ""
+  },
+  {
+   "name": "mix-O-X1-lr1e5-e10-cd20",
+   "recipe": "epoch-ablation",
+   "init": "opd-v1-step0025",
+   "data": "GLM + ours summ",
+   "lr": "1e-5 const \u2192 1e-6 (20% cosine tail)",
+   "epochs": 10,
    "per_pass": null,
    "avg5": null,
    "pass5": null,
