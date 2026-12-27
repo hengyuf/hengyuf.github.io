@@ -114,7 +114,7 @@
       </header>
       <section>
         <!-- Updated image section -->
-        <img id="current-image" src="imgs/5.jpg" height="450" width="450" alt="My cat" onclick="changeImage()">
+        <img id="current-image" src="imgs/12.jpg" height="450" width="450" alt="Photos of me and my cat" onclick="changeImage()">
         <p>I am currently a second-year PhD student of <a href="https://eecs.berkeley.edu/cs/">Computer Sciences</a> at <a href="https://www.berkeley.edu/">UC Berkeley</a>. I am fortunate to be advised by <a href="https://jasondlee88.github.io/">Prof. Jason D. Lee</a>, <a href="https://www.stat.berkeley.edu/~songmei/">Prof. Song Mei</a>, and <a href="https://people.eecs.berkeley.edu/~jiantao/">Prof. Jiantao Jiao</a>.
         <p>My research interests include broadly lie in understanding the foundations of LLMs, diffusion models and deep learning through both theoretical and empirical techniques.</p>
       </section>
@@ -124,6 +124,14 @@
     <!-- New JavaScript for image switching -->
     <script>
       const images = [
+        "imgs/12.jpg",
+        "imgs/8.jpg",
+        "imgs/9.jpg",
+        "imgs/13.jpg",
+        "imgs/10.jpg",
+        "imgs/15.jpg",
+        "imgs/14.jpg",
+        "imgs/11.jpg",
         "imgs/1.jpg",
         "imgs/2.jpg",
         "imgs/3.jpg",
@@ -132,7 +140,7 @@
         "imgs/6.jpg"
       ];
 
-      let currentIndex = 4;
+      let currentIndex = 0;
 
       function changeImage() {
         currentIndex = (currentIndex + 1) % images.length;
