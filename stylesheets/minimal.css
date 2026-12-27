@@ -15,7 +15,6 @@ header br + br { display: none; }
 section { width: 560px; }
 img#current-image { display: block; width: 360px; max-width: 100%; height: auto;
   border: 0; border-radius: 8px; margin-bottom: 28px; }
-img#current-image:hover { transform: none; opacity: .92; }
 
 section h2 { font-size: 20px; font-weight: 600; }
 section h3 { font-size: 13px; font-weight: 500; color: #888; text-transform: uppercase; letter-spacing: .06em; }
